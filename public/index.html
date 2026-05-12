@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Groq Chat</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <div>
+                    <p class="eyebrow">Groq Console</p>
+                    <h1>Chat Workspace</h1>
+                </div>
+                <span class="status-chip">Live API</span>
+            </div>
+        </header>
+
+        <main class="chat-container">
+            <aside class="controls" aria-label="Chat settings">
+                <div class="control-section">
+                    <p class="section-label">Model</p>
+                    <label class="sr-only" for="model-select">Model</label>
+                    <select id="model-select">
+                        <option value="llama-3.3-70b-versatile">LLaMA 3.3 70B</option>
+                        <option value="llama-3.1-8b-instant">LLaMA 3.1 8B</option>
+                        <option value="openai/gpt-oss-120b">GPT OSS 120B</option>
+                        <option value="openai/gpt-oss-20b">GPT OSS 20B</option>
+                    </select>
+                </div>
+
+                <div class="control-section">
+                    <div class="range-header">
+                        <label for="temp-slider">Temperature</label>
+                        <span id="temp-value">0.7</span>
+                    </div>
+                    <input type="range" id="temp-slider" min="0" max="2" step="0.1" value="0.7">
+                    <div class="range-labels">
+                        <span>Precise</span>
+                        <span>Creative</span>
+                    </div>
+                </div>
+
+                <button id="clear-btn" class="btn-secondary" type="button">Clear Chat</button>
+            </aside>
+
+            <section class="conversation" aria-label="Chat conversation">
+                <div id="messages" class="messages">
+                    <div class="message assistant">
+                        <div class="avatar">G</div>
+                        <div class="message-content">
+                            <p>Hello. Choose a model, set the temperature, and send a message.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="loading" class="loading hidden">
+                    <div class="spinner"></div>
+                    <p>Generating response</p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="input-area">
+            <form id="chat-form" class="chat-form">
+                <textarea
+                    id="message-input"
+                    rows="1"
+                    placeholder="Message Groq..."
+                    autocomplete="off"
+                    required
+                ></textarea>
+                <button type="submit" class="btn-primary">Send</button>
+            </form>
+            <div class="status" id="status"></div>
+        </footer>
+    </div>
+
+    <div id="error-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Error</h2>
+            <p id="error-message"></p>
+            <button class="btn-primary" onclick="closeErrorModal()">Close</button>
+        </div>
+    </div>
+
+    <script src="/script.js"></script>
+</body>
+</html>
